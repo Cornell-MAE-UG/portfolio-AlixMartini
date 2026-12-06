@@ -13,7 +13,7 @@ title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : Alix Martini
 description              : Alix Martini - Projects and CV 
-baseurl                  : "/fa25-portfolio-AlixMartini"
+baseurl                  : "/portfolio-AlixMartini"
 
 # Theme and Style
 theme: jekyll-theme-minimal
