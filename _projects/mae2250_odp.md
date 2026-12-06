@@ -2,8 +2,8 @@
 layout: project
 title: MAE2250 Open Design Project
 description: [none]
-technologies: [none yet]
-image: assets/images/Capture d’écran 2026-04-09 à 11.54.07.png
+technologies: [Autodesk Fusion 360]
+image: assets/images/mae2250_odp_preview.png
 --- 
 
 This project is part of the core design assessment for the Mechanical Engineering curriculum at Cornell University, where student teams apply the full engineering design process to a real-world, stakeholder-driven problem. Conducted within the MAE2250 course, the project emphasizes translating user needs into functional requirements, generating and evaluating concepts, and developing a validated proof-of-concept prototype.
@@ -59,10 +59,9 @@ Focus on questions they can answer from lived experience.
 
 # Functional Prototype
 ## Design Documentation
-![parts list](image path)
 
-![prototype 1 dissassembled](assets/images/prototype 1_parts.png)
-![prototype 1 assembled](assets/images/prototype 1_assembled.png)
+![Prototype 1 disassembled]({{ "assets/images/prototype1_parts.png" | relative_url }})
+![Prototype 1 assembled]({{ "assets/images/prototype1_assembled.png" | relative_url }})
 
 ## Design Tests
 
