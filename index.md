@@ -6,9 +6,9 @@ title: Alix Martini
 ## About Me
 
 
-![Profile Picture]({{ "assets/images/profile-pic.jpg" | relative_url }}){: class="profile-image"}
+![Profile Picture]({{ "assets/images/headshot_klarman.jpeg" | relative_url }}){: class="profile-image"}
 
  
-My name is {{ site.name }}, and I am a sophomore studying Biomedical Engineering and Entrepreneurship at Cornell University. I am passionate about robot-assisted surgery and implantable biomedical devices. I am currently a part of the Cornell DEBUT project team and am a member of Epsilon Nu Tau, Cornell's only pre-professional entrepreneurship fraternity.
+I'm {{ site.name }}, a junior at Cornell studying Mechanical Engineering and Entrepreneurship. I'm drawn to medical technology, particularly surgical robotics and implantable devices, where good mechanical design directly shapes patient outcomes. Outside the classroom, I work on biomedical device design with the Cornell DEBUT project team and lead professional programming as VP of Professional Events for Epsilon Nu Tau, Cornell's pre-professional entrepreneurship fraternity.
 
 Take a look at <a href="{{ "/projects/" | relative_url }}">my projects</a> and <a href="{{ "/cv/" | relative_url }}">CV</a>.
