@@ -17,7 +17,7 @@ baseurl                  : "/portfolio-AlixMartini"
 
 # Theme and Style
 theme: jekyll-theme-minimal
-color_scheme: light # light/default, dark, or aqua
+color_scheme: default # light/default, dark, or aqua
 
 sass:
   style: compressed
