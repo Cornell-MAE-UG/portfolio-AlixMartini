@@ -45,7 +45,7 @@ Here $$\sigma$$ is the maximum bending stress at the root of the handle, $$\delt
 
 ### Design script
 
-I wrote a MATLAB script, [mae3270_FinalProject.m](/assets/mae3270_FinalProject.m), that:
+I wrote a MATLAB script, [mae3270_FinalProject.m]({{ site.baseurl }}/assets/mae3270_FinalProject.m), that:
 
 1. computes stress, deflection, all three safety factors, weight and cost for any material and size;
 2. checks every requirement;
@@ -54,7 +54,7 @@ I wrote a MATLAB script, [mae3270_FinalProject.m](/assets/mae3270_FinalProject.m
 
 The script reproduces every number in the assignment's baseline example, which verified it.
 
-![MATLAB ranking output](/assets/images/matlab-ranking.png){: width="90%"}
+![MATLAB ranking output]({{ site.baseurl }}/assets/images/matlab-ranking.png){: width="90%"}
 
 ### FEM
 
@@ -83,9 +83,10 @@ The baseline fails two requirements: its deflection (0.421 in) is under 1 in, an
 
 **2. FEM:**
 
-![Baseline mesh, clamp (A) and force (B)](/assets/images/baseline-setup.png){: width="70%"}
-![Baseline normal stress along the handle](/assets/images/baseline-stress.png){: width="70%"}
-![Baseline deformation](/assets/images/baseline-deformation.png){: width="70%"}
+![Baseline setup, clamp (A) and force (B)]({{ site.baseurl }}/assets/images/baseline-setup.png){: width="70%"}
+![Baseline normal stress along the handle]({{ site.baseurl }}/assets/images/baseline-stress.png){: width="70%"}
+![Baseline deformation]({{ site.baseurl }}/assets/images/baseline-deformation.png){: width="70%"}
+![Baseline mesh]({{ site.baseurl }}/assets/images/baseline-mesh.png){: width="70%"}
 
 | | Hand calculation | FEM | Difference |
 |---|---|---|---|
@@ -151,8 +152,8 @@ $$\frac{\delta}{T} \times 100 = \frac{1.84}{600} \times 100 = 0.31 \text{ in per
 
 **1. CAD model**
 
-![CAD drawing with dimensions](/assets/images/MAE3270_Wrench_Drawing.png){: width="70%"}
-![CAD model, 3D view](/assets/images/mae3270_wrench1.png){: width="70%"}
+![CAD drawing with dimensions]({{ site.baseurl }}/assets/images/MAE3270_Wrench_Drawing.png){: width="70%"}
+![CAD model, 3D view]({{ site.baseurl }}/assets/images/mae3270_wrench1.png){: width="70%"}
 
 | Feature | Dimension |
 |---|---|
@@ -170,7 +171,7 @@ $$\frac{\delta}{T} \times 100 = \frac{1.84}{600} \times 100 = 0.31 \text{ in per
 
 Ti-3Al-8V-6Cr-4Mo-4Zr (Beta C) is a metastable beta titanium alloy used for springs, torsion bars, fasteners and aerospace parts, where high strength and a low modulus are wanted.
 
-![Granta EduPack datasheet for Beta C titanium (partial)](/assets/images/granta_betaC.png){: width="60%"}
+![Granta EduPack datasheet for Beta C titanium (partial)]({{ site.baseurl }}/assets/images/granta_betaC.png){: width="60%"}
 
 | Property | Value |
 |---|---|
@@ -190,8 +191,8 @@ which still clears the 1 in requirement easily.
 
 **3. Loads and boundary conditions**
 
-![Clamp (A) on the upper drive faces and 37.5 lbf force (B) at the end of the handle](/assets/images/design-bcs.png){: width="70%"}
-![Baseline Mesh](/assets/images/baseline-mesh.png){: width="70%"}
+![Clamp (A) on the upper drive faces and 37.5 lbf force (B) at the end of the handle]({{ site.baseurl }}/assets/images/design-bcs.png){: width="70%"}
+![Improved design mesh, refined on the drive]({{ site.baseurl }}/assets/images/design-mesh.png){: width="70%"}
 
 - **A (fixed):** zero displacement on the side faces of the upper 0.4 in of the drive, which is the part held by a socket
 - **B (force):** 37.5 lbf on the end face, 16 in from the drive, perpendicular to the handle in the bending direction, giving T = 600 in-lbf
@@ -199,8 +200,8 @@ which still clears the 1 in requirement easily.
 
 **4. Contour plot of maximum normal stress**
 
-![Normal stress along the handle, near the head](/assets/images/design-stress.png){: width="70%"}
-![Equivalent (von Mises) stress near the drive](/assets/images/design-vonmises.png){: width="70%"}
+![Normal stress along the handle, near the head]({{ site.baseurl }}/assets/images/design-stress.png){: width="70%"}
+![Equivalent (von Mises) stress near the drive]({{ site.baseurl }}/assets/images/design-vonmises.png){: width="70%"}
 
 **5. FEM results**
 
