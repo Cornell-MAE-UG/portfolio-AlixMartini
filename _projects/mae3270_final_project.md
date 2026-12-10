@@ -3,7 +3,7 @@ layout: project
 title: Torque Wrench Design
 description: Design of a 3/8 in drive, 600 in-lbf deflecting-beam torque wrench using hand calculations, materials selection, CAD and finite element analysis.
 technologies: MATLAB, Granta EduPack, Autodesk Fusion, Ansys Mechanical
-image: /assets/images/cad-3d.png
+image: /assets/images/mae3270_wrench1.png
 imagealt: CAD model of a titanium torque wrench with a 3/8 inch square drive
 featured: true
 ---
@@ -29,21 +29,23 @@ Cost, weight, machinability, corrosion resistance and recyclability were also co
 
 ### Hand calculations
 
-The handle is modeled as a cantilever beam with a rectangular cross section: width h (in the direction of bending) and thickness b. It is clamped at the drive, and the load F = T/L = 600/16 = 37.5 lbf acts L = 16 in from the drive.
+The handle is modeled as a cantilever beam with a rectangular cross section: width $$h$$ (in the direction of bending) and thickness $$b$$. It is clamped at the drive, and the load acts $$L = 16$$ in from the drive:
 
-- Maximum bending stress, at the root of the handle: **σ = 6T / (b h²)**
-- Load point deflection: **δ = F L³ / (3EI) = 4 T L² / (E b h³)**, with I = b h³/12
-- Yield safety factor: **X_o = σ_y / σ** (ductile materials, so yield strength)
-- Crack growth safety factor: **X_K = K_IC / (1.12 σ √(πa))**, for an edge crack of depth a = 0.04 in
-- Fatigue safety factor: **X_S = σ_f / σ**, where σ_f is the fatigue strength amplitude at 10^5 cycles and R = -1. Because the loading is fully reversed, the stress amplitude equals σ.
+$$F = \frac{T}{L} = \frac{600}{16} = 37.5 \text{ lbf}, \qquad I = \frac{b h^3}{12}$$
+
+$$\sigma = \frac{6T}{b h^2}, \qquad \delta = \frac{F L^3}{3EI} = \frac{4 T L^2}{E b h^3}$$
+
+$$X_o = \frac{\sigma_y}{\sigma}, \qquad X_K = \frac{K_{IC}}{1.12\,\sigma\sqrt{\pi a}}, \qquad X_S = \frac{\sigma_f}{\sigma}$$
+
+Here $$\sigma$$ is the maximum bending stress at the root of the handle, $$\delta$$ the load point deflection, $$\sigma_y$$ the yield strength (the materials are ductile), $$K_{IC}$$ the fracture toughness with an edge crack of depth $$a = 0.04$$ in, and $$\sigma_f$$ the fatigue strength amplitude at $$10^5$$ cycles and $$R = -1$$. Because the loading is fully reversed, the stress amplitude equals $$\sigma$$.
 
 **Assumptions:** linear elastic, isotropic material; small deflections; beam theory (plane sections remain plane); a perfectly rigid clamp at the drive; a uniform handle cross section. The drive and the stress concentration where it meets the handle are not modeled.
 
-**Material data:** all properties come from Granta EduPack (Level 3). Granta gives ranges, so I used the **low end** for yield strength, fracture toughness and fatigue strength (the conservative choice for safety) and the **middle** for modulus, density and price.
+**Material data:** all properties come from Granta EduPack (Level 3). Granta gives ranges, so I used the **low end** for yield strength, fracture toughness and fatigue strength (the conservative choice for safety) and the **middle** for density and price. For Young's modulus I used the low end of the range; its effect is shown under the Beta C material table.
 
 ### Design script
 
-I wrote a MATLAB script, [torque_wrench_design.m](/assets/mae3270_FinalProject.m), that:
+I wrote a MATLAB script, [mae3270_FinalProject.m](/assets/mae3270_FinalProject.m), that:
 
 1. computes stress, deflection, all three safety factors, weight and cost for any material and size;
 2. checks every requirement;
@@ -60,8 +62,8 @@ I used Ansys Mechanical 2026 R1 (static structural, 3D linear elasticity). Unlik
 
 - **Clamp:** zero displacement on the side faces of the upper 0.4 in of the drive, representing the socket
 - **Load:** 37.5 lbf on the handle's end face, 16 in from the drive, in the bending direction; zero traction everywhere else
-- **Mesh:** baseline 0.25 in global, refined to 0.06 in on the drive; improved design 0.1 in global, refined to 0.03 in on the drive.
-- **Verification:** the reaction force at the clamp was 37.5 lbf, equal and opposite to the applied load, which confirms the loads and boundary conditions are consistent.
+- **Mesh:** baseline 0.25 in global, refined to 0.06 in on the drive; improved design 0.1 in global, refined to 0.03 in on the drive
+- **Verification:** for the improved design, the reaction force at the clamp was 37.5 lbf, equal and opposite to the applied load, which confirms the loads and boundary conditions are consistent
 
 ## 5.1 Baseline design
 
@@ -71,17 +73,19 @@ M42 steel, h = 0.45 in, b = 0.5 in, L = 16 in (E = 32 Msi, ν = 0.29, σ_y = 370
 
 **1. Hand calculation:**
 
-- σ = 6(600) / [(0.5)(0.45)²] = 3600 / 0.10125 = **35.6 ksi**
-- δ = 4(600)(16)² / [(32×10^6)(0.5)(0.45)³] = 614,400 / 1,458,000 = **0.421 in**
-- X_o = 370 / 35.6 = 10.4 (pass); X_K = 15 / [1.12(35.6)√(π·0.04)] = **1.06 (fails)**; X_S = 150 / 35.6 = 4.22 (pass)
+$$\sigma = \frac{6(600)}{(0.5)(0.45)^2} = \frac{3600}{0.10125} = 35.6 \text{ ksi}$$
+
+$$\delta = \frac{4(600)(16)^2}{(32\times10^6)(0.5)(0.45)^3} = \frac{614{,}400}{1{,}458{,}000} = 0.421 \text{ in}$$
+
+$$X_o = \frac{370}{35.6} = 10.4, \qquad X_K = \frac{15}{1.12(35.6)\sqrt{\pi(0.04)}} = 1.06, \qquad X_S = \frac{150}{35.6} = 4.22$$
 
 The baseline fails two requirements: its deflection (0.421 in) is under 1 in, and its crack growth safety factor (1.06) is under 2.
 
 **2. FEM:**
 
-![Baseline mesh and boundary conditions](/assets/images/baseline-setup.png)
-![Baseline normal stress, Z axis](/assets/images/baseline-stress.png)
-![Baseline deformation](/assets/images/baseline-deformation.png)
+![Baseline mesh, clamp (A) and force (B)](/assets/images/baseline-setup.png){: width="70%"}
+![Baseline normal stress along the handle](/assets/images/baseline-stress.png){: width="70%"}
+![Baseline deformation](/assets/images/baseline-deformation.png){: width="70%"}
 
 | | Hand calculation | FEM | Difference |
 |---|---|---|---|
@@ -94,7 +98,7 @@ Mesh: 7,139 nodes; 3,049 elements.
 
 **1. How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?**
 
-The FEM maximum (104.5 ksi) is about 2.9 times the hand calculation, and it occurs at the corner where the drive meets the handle. Beam theory only describes bending of a uniform handle. It does not model the drive at all. In the real geometry, the whole 600 in-lbf torque passes through a small 3/8 in square, and the abrupt change in geometry at the sharp, unfilleted corner concentrates stress. At a perfectly sharp corner, linear elasticity predicts a stress singularity, so this peak keeps rising as the mesh is refined and is not a converged value. Away from the drive, the FEM agrees with beam theory. The hand calculation is a good estimate of the stress in the handle, but it underestimates the peak stress near the drive, which is where a real failure would most likely start.
+The FEM maximum (104.5 ksi) is about 2.9 times the hand calculation, and it occurs at the corner where the drive meets the handle. Beam theory only describes bending of a uniform handle. It does not model the drive at all. In the real geometry, the whole 600 in-lbf torque passes through a small 3/8 in square, and the abrupt change in geometry at the sharp, unfilleted corner concentrates stress. At a perfectly sharp corner, linear elasticity predicts a stress singularity, so this peak keeps rising as the mesh is refined and is not a converged value. Away from the drive, where the cross section is uniform, beam theory's assumptions hold and the stress is far below the peak. The hand calculation is a good estimate of the stress in the handle, but it underestimates the peak stress near the drive, which is where a real failure would most likely start.
 
 **2. How do the FEM and hand calculated displacements compare? If they differ, why?**
 
@@ -106,8 +110,9 @@ The FEM deflection is 11% higher than the hand calculation (0.467 in versus 0.42
 
 The two formulas show the trade-off:
 
-- δ ∝ 1 / (E h³): a lower modulus or a narrower handle gives more deflection.
-- σ ∝ 1 / (b h²): a narrower handle raises the stress, which lowers every safety factor.
+$$\delta \propto \frac{1}{E\,h^3}, \qquad \sigma \propto \frac{1}{b\,h^2}$$
+
+A lower modulus or a narrower handle gives more deflection, but a narrower handle also raises the stress, which lowers every safety factor.
 
 Making M42 steel thinner does not work. At h = 0.35 in, it deflects 0.90 in, but its crack growth safety factor falls to 0.64, because M42's fracture toughness is so low. So the material had to change. The ideal material has a **low Young's modulus** (to bend) and **high yield strength, fracture toughness and fatigue strength** (to survive the higher stress). I compared five candidates from Granta, letting the script find the best size for each:
 
@@ -121,7 +126,7 @@ Making M42 steel thinner does not work. At h = 0.35 in, it deflects 0.90 in, but
 
 The steels are cheap, but they are about twice as stiff as titanium (E ≈ 29 Msi). To bend 1 in, a steel handle must be very thin, which pushes its stress too close to the crack growth and fatigue limits. The titanium alloys have about half the modulus and comparable strength and toughness, so they bend roughly twice as much at the same stress.
 
-I chose **Beta C titanium**. It has the lowest modulus of the candidates (14.5 Msi) and the highest yield strength of the titanium alloys (160 ksi), so it gives the most deflection while passing every requirement. It is also recyclable and corrosion resistant. Its trade-offs are a higher price per pound and slow machining, but the handle is light, so the material costs under $7.
+I chose **Beta C titanium**. It has the lowest modulus of the candidates (14.5 Msi) and the highest yield strength of the titanium alloys (160 ksi), so it gives the most deflection while passing every requirement. Granta lists springs and torsion bars among its typical uses, which are parts designed to flex repeatedly, just like a torque wrench handle. It is also recyclable, corrosion resistant and, unlike Ti-6Al-4V, not susceptible to stress corrosion cracking. Its trade-offs are a higher price per pound and slow machining, but the handle is light, so the material costs under $7.
 
 **Geometry choices:**
 
@@ -132,13 +137,15 @@ I chose **Beta C titanium**. It has the lowest modulus of the candidates (14.5 M
 
 **Hand calculation results:**
 
-- σ = 6(600) / [(0.425)(0.375)²] = **60.2 ksi**
-- δ = 4(600)(16)² / [(14.5×10^6)(0.425)(0.375)³] = **1.89 in** ≥ 1 in, pass
-- X_o = 160 / 60.2 = **2.66** ≥ 2, pass
-- X_K = 54.6 / [1.12(60.2)√(π·0.04)] = **2.28** ≥ 2, pass
-- X_S = 107 / 60.2 = **1.78** ≥ 1.5, pass
+$$\sigma = \frac{6(600)}{(0.425)(0.375)^2} = 60.2 \text{ ksi}$$
 
-The design meets every requirement. It deflects about 4.5 times as much as the baseline, which makes it much more sensitive: [FILL: FEM deflection ÷ 600 × 100] in of deflection per 100 in-lbf.
+$$\delta = \frac{4(600)(16)^2}{(14.5\times10^6)(0.425)(0.375)^3} = 1.89 \text{ in} \;\geq\; 1 \text{ in}$$
+
+$$X_o = \frac{160}{60.2} = 2.66 \geq 2, \qquad X_K = \frac{54.6}{1.12(60.2)\sqrt{\pi(0.04)}} = 2.28 \geq 2, \qquad X_S = \frac{107}{60.2} = 1.78 \geq 1.5$$
+
+By hand calculation, the design meets every requirement. It deflects about 4.5 times as much as the baseline, which makes it much more sensitive. Using the FEM deflection of 1.84 in:
+
+$$\frac{\delta}{T} \times 100 = \frac{1.84}{600} \times 100 = 0.31 \text{ in per 100 in-lbf}$$
 
 ### 5.2.1 Results
 
@@ -161,55 +168,64 @@ The design meets every requirement. It deflects about 4.5 times as much as the b
 
 **2. Material and its properties**
 
-Ti-3Al-8V-6Cr-4Mo-4Zr (Beta C) is a beta titanium alloy used for springs, fasteners and aerospace parts, where high strength and a low modulus are wanted.
+Ti-3Al-8V-6Cr-4Mo-4Zr (Beta C) is a metastable beta titanium alloy used for springs, torsion bars, fasteners and aerospace parts, where high strength and a low modulus are wanted.
 
-[Granta EduPack datasheet for Beta C titanium (partial)](/assets/images/granta_betaC.png){: width="60%"}
+![Granta EduPack datasheet for Beta C titanium (partial)](/assets/images/granta_betaC.png){: width="60%"}
 
 | Property | Value |
 |---|---|
 | Young's modulus, E | 14.5 Msi |
-| Poisson's ratio, ν | 0.35 |
+| Poisson's ratio, ν | 0.36 |
 | Yield strength, σ_y | 160 ksi |
 | Fracture toughness, K_IC | 54.6 ksi√in |
 | Fatigue strength, 10^5 cycles, R = -1 | 107 ksi |
 | Density | 0.173 lb/in³ |
 | Price | $13.55/lb |
 
+Young's modulus uses the low end of Granta's range (14.5 to 15.4 Msi), which gives the most deflection. Using the middle value gives
+
+$$\delta = \frac{4(600)(16)^2}{(14.95\times10^6)(0.425)(0.375)^3} = 1.83 \text{ in}$$
+
+which still clears the 1 in requirement easily.
+
 **3. Loads and boundary conditions**
 
-![Loads and boundary conditions](/assets/images/design-bcs.png)
+![Clamp (A) on the upper drive faces and 37.5 lbf force (B) at the end of the handle](/assets/images/design-bcs.png){: width="70%"}
+![Baseline Mesh](/assets/images/baseline-mesh.png){: width="70%"}
 
 - **A (fixed):** zero displacement on the side faces of the upper 0.4 in of the drive, which is the part held by a socket
 - **B (force):** 37.5 lbf on the end face, 16 in from the drive, perpendicular to the handle in the bending direction, giving T = 600 in-lbf
-- Mesh: 0.1 in global, refined to 0.03 in on the drive (finer than the baseline because the handle is thinner), [FILL] nodes
+- **Mesh:** 0.1 in global, refined to 0.03 in on the drive (finer than the baseline because the handle is thinner); 18,739 nodes, 10,242 elements
 
 **4. Contour plot of maximum normal stress**
 
-![Normal stress contour](/assets/images/design-stress.png)
+![Normal stress along the handle, near the head](/assets/images/design-stress.png){: width="70%"}
+![Equivalent (von Mises) stress near the drive](/assets/images/design-vonmises.png){: width="70%"}
 
 **5. FEM results**
 
 | | Hand calculation | FEM | Difference |
 |---|---|---|---|
-| Load point deflection | 1.89 in | [FILL] in | [FILL]% |
-| Maximum normal stress (anywhere) | 60.2 ksi (handle) | [FILL] ksi, at [FILL: location] | |
-| Maximum von Mises stress | | [FILL] ksi | |
-| Reaction force at the clamp | 37.5 lbf | [FILL] lbf | |
+| Load point deflection | 1.89 in | 1.84 in | −2.7% |
+| Maximum normal stress (anywhere) | 60.2 ksi (handle root) | 72.3 ksi, at the fillet where the head meets the handle | +20% |
+| Maximum von Mises stress | | 125.3 ksi, at the fillet where the drive meets the head | |
+| Reaction force at the clamp | 37.5 lbf | 37.5 lbf | 0% |
 
-The FEM confirms the design meets the deflection requirement, with [FILL] in versus the required 1 in. As in the baseline, the FEM deflection is [FILL]% higher than beam theory, because the drive is not a perfectly rigid clamp.
+The FEM deflection is 1.84 in, well above the 1 in requirement. Unlike the baseline, where the FEM was 11% higher than beam theory, here it is 2.7% lower. The wider head stiffens the root of the beam, where the bending moment is largest, and this outweighs the small extra rotation of the drive. The reaction force at the clamp equals the applied 37.5 lbf, which confirms the loads and boundary conditions are consistent.
 
-Along the handle, the FEM stress agrees with the hand calculation, so the handle's safety factors hold. The peak stress is at the drive, where beam theory does not apply. [FILL, pick one:
-- If max von Mises < 80 ksi: "Even there, the von Mises stress gives a yield safety factor of 160/___ = ___, which meets the requirement of 2."
-- If max von Mises ≥ 80 ksi: "There, the von Mises stress gives a local yield safety factor of 160/___ = ___. This peak is very localized at a small corner and depends on the mesh, and the drive size is fixed by the 3/8 in standard. In a production design, I would enlarge the drive fillet and use a harder alloy or a separate hardened insert for the drive, then check it again with a refined mesh."]
+The maximum normal stress, 72.3 ksi, is at the fillet where the head narrows into the handle. Beam theory gives 58.3 ksi at that point, so the transition creates a stress concentration of about 1.24 that the hand calculation does not capture. At 72.3 ksi, the crack growth and fatigue safety factors would be 1.90 and 1.48, just under their targets of 2 and 1.5. The highest von Mises stress, 125.3 ksi, is very localized at the small 0.03 in fillet at the base of the drive, giving a local yield safety factor of 1.28; this peak depends on the mesh, and the drive size is fixed by the 3/8 in standard.
 
+The FEM therefore suggests a next design iteration. Increasing the handle thickness from 0.425 to 0.45 in would lower the peak normal stress to about 68.3 ksi, giving crack growth and fatigue safety factors of 2.01 and 1.57, while keeping the deflection at about 1.74 in. I would also use a larger, smoother transition from the head to the handle, a larger fillet at the drive or a hardened drive insert, and refine the mesh to check that the peaks converge.
 
 **6. Weight, cost and sustainability**
 
-- **Weight:** 2.864 in³ (from Fusion) × 0.173 lb/in³ = **0.50 lb**. The handle alone is 0.44 lb by hand; the head and drive add the rest.
-- **Material cost:** 0.50 lb × $13.55/lb = **$6.71**
+$$W = V\rho = (2.864 \text{ in}^3)(0.173 \text{ lb/in}^3) = 0.50 \text{ lb}, \qquad \text{Cost} = (0.50 \text{ lb})(\$13.55/\text{lb}) = \$6.71$$
+
+- **Weight:** 0.50 lb, from the Fusion volume. The handle alone is 0.44 lb by hand; the head and drive add the rest.
+- **Material cost:** $6.71
 - **Recyclability:** recyclable (Granta)
 - **Machinability:** poor, at a machining speed of 22 sfm. Titanium is slow to cut and wears tools, which would raise manufacturing cost.
-- **Corrosion resistance:** excellent in fresh and salt water (Granta), so the wrench needs no coating
+- **Corrosion resistance:** excellent in fresh and salt water and not susceptible to stress corrosion cracking (Granta), so the wrench needs no coating
 
 Compared with the baseline (1.04 lb, $6.26, acceptable corrosion resistance), the new design is about 52% lighter, costs about 7% more in material, and resists corrosion better.
 
@@ -229,4 +245,10 @@ I would start by talking to people who have done it: experienced design engineer
 
 **4. Why is lifelong learning essential for engineers, and how do you plan to keep learning throughout your career?**
 
-This project showed me how much of engineering lies outside the textbook. The beam equations took a few lines, but the design also required learning three tools I had not used much before: Granta for material selection, Fusion for CAD, and Ansys for FEM. Each one taught me something the hand calculations could not, such as the stress concentration at the drive that beam theory misses. Materials, software and standards keep changing, which means that an engineer who stops learning inevitably falls behind.
+This project showed me how much of engineering lies outside the textbook. The beam equations took a few lines, but the design also required learning three tools I had not used much before: Granta for material selection, Fusion for CAD, and Ansys for FEM. Each one taught me something the hand calculations could not, such as the stress concentration at the head-to-handle fillet that beam theory misses. Materials, software and standards keep changing, which means that an engineer who stops learning inevitably falls behind. 
+
+<!-- Math rendering. Delete this block if your layout already loads MathJax. -->
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
